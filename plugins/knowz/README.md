@@ -37,6 +37,8 @@ Personal + business tenants: one connector named `knowz`, same URL. Sign out of 
 
 Auth is Authorize against Knowz. No secrets, `CLIENT_ID`, `bearer_token_env_var`, or `x-api-key` in this package.
 
+`https://mcp.knowz.io/mcp` speaks Streamable HTTP MCP `2024-11-05` through `2026-07-28` and serves SEP-2640 playbooks (`io.modelcontextprotocol/skills`: `knowz-vault-research`, `knowz-vault-capture`, `knowz-vault-amend`). Async amends use `amend_knowledge_async` + `get_amend_request_status` polling.
+
 ## Skills
 
 `knowz-ask`, `knowz-save`, `knowz-search`, `knowz-browse`, `knowz-amend`, `knowz-setup`, `knowz-status`, `knowz-flush`, `knowz-auto`, `knowz-cli`

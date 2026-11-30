@@ -2,7 +2,12 @@
 
 ## Unreleased
 
-### Cursor Marketplace packaging polish (no version bump)
+## 0.2.0 / 0.2.1
+
+- Knowz **0.2.0**: MCP `2026-07-28` ("MCP 2.0") compatibility guidance across `skills/vault-access.md`, `knowz-status`, and `knowz-setup` (Streamable HTTP `/mcp`, 5-minute private `tools/list` cache, proxy header forwarding, `-32022`/`-32020`/`-32601`/HTTP `405` diagnostics); coexistence rules for SEP-2640 server-served MCP skills (`io.modelcontextprotocol/skills`: `knowz-vault-research`, `knowz-vault-capture`, `knowz-vault-amend`); upgraded `knowz-amend`, `knowz-save`, `knowz-auto`, `knowz-flush`, and `vault-access.md` to prefer `amend_knowledge_async` (deterministic GUID `amendRequestId`) + `get_amend_request_status` polling (`completed` / `staleBase` / `failed` / `cancelled`), with fallback to deprecated `amend_knowledge` only on older self-hosted servers.
+- KnowzCode remains **0.2.1** (no MCP changes).
+
+### Cursor Marketplace packaging polish (0.1.2 / 0.2.1)
 
 - Add PNG logos (`assets/logo.png`, `assets/icon.png`) for marketplace cards; keep SVG
 - Point marketplace + plugin manifests at `assets/logo.png`

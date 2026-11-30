@@ -12,7 +12,7 @@
       "name": "knowz",
       "source": "./plugins/knowz",
       "description": "Knowz vaults via CLI or hosted MCP. Search, ask, save, browse, and amend team knowledge. Grok Build: grok plugin install knowz --trust. Grok Bot/Cursor: Add then Authorize. Install separately from KnowzCode.",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "author": {
         "name": "Knowz AI",
         "email": "support@knowz.io"

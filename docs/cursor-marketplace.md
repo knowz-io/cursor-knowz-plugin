@@ -2,7 +2,7 @@
 
 Publisher display name: **Knowz AI**  
 Source repo: https://github.com/knowz-io/cursor-knowz-plugin  
-Plugins (separate installs): **Knowz** (`knowz`, v0.1.2) and **KnowzCode** (`knowzcode`, v0.2.1)
+Plugins (separate installs): **Knowz** (`knowz`, v0.2.0) and **KnowzCode** (`knowzcode`, v0.2.1)
 
 ## Live status (probed 2026-09-19 ~22:30 UTC)
 

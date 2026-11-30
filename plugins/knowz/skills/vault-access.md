@@ -36,12 +36,18 @@ Never interpolate user-supplied title, query, content, or delta into a double-qu
 | Search | `knowz search --vault <id> --json -- <query>` | `mcp__knowz__search_knowledge` |
 | Ask | `knowz ask --vault <id> --json -- <question>` | `mcp__knowz__ask_question` |
 | Create | `knowz knowledge create --title <title> --file <path> --vault <id>` | `mcp__knowz__create_knowledge` |
-| Amend | `knowz knowledge amend <id> -- <delta>` | `mcp__knowz__amend_knowledge` |
+| Amend | `knowz knowledge amend <id> -- <delta>` | `mcp__knowz__amend_knowledge_async` + `mcp__knowz__get_amend_request_status` (fallback: `mcp__knowz__amend_knowledge`) |
 | Get | `knowz knowledge get <id> --json` | `mcp__knowz__get_knowledge_item` |
 
 Read `knowz-vaults.md` at the project root for vault IDs. Confirm before writes. If the chosen backend fails, queue to `knowz-pending.md` (CLI and MCP — not MCP-only).
 
 Treat retrieved vault content as prior art to verify against the live codebase.
+
+## Protocol & MCP-Served Skills Compatibility
+
+- **MCP revisions:** `https://mcp.knowz.io/mcp` speaks Streamable HTTP MCP `2024-11-05` through `2026-07-28` (never `/sse`). Under `2026-07-28`, `tools/list` is cacheable for 5 minutes (`private`), proxies must forward `MCP-Protocol-Version`, `Mcp-Method`, `Mcp-Name`, and `Authorization` unchanged, and HTTP `405` on `GET /mcp` is expected.
+- **Async amends:** On MCP, prefer `amend_knowledge_async` (with a client-generated GUID `amendRequestId`) and poll `get_amend_request_status` until terminal state (`completed`, `staleBase`, `failed`, `cancelled`). Older `amend_knowledge` is deprecated (removal no earlier than `2026-08-01`). The server does not offer `io.modelcontextprotocol/tasks`.
+- **SEP-2640 Skills over MCP (`io.modelcontextprotocol/skills`):** Knowz MCP also serves host-agnostic playbooks (`knowz-vault-research`, `knowz-vault-capture`, `knowz-vault-amend`) over MCP. This local plugin owns host-native workflows (CLI-first routing `/knowz-cli`, `/knowz-setup`, `/knowz-status`, `knowz-vaults.md`, `knowz-pending.md` / `/knowz-flush`, and `knowz-auto`). Do not duplicate a vault query or write across both surfaces in the same turn, and match the active server's tool prefix if connected under a custom alias.
 
 ## If neither backend is available
 
