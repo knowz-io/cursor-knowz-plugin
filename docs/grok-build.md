@@ -75,7 +75,7 @@ Pick **one**. CLI is preferred when you already use `@knowzai/cli`. MCP OAuth is
    grok mcp add --transport http knowz https://mcp.knowz.io/mcp --header "Authorization: Bearer <api-key>"
    ```
 
-Do **not** run `/knowz register` on an existing Knowz account. Do not paste API keys in the Grok Build chat.
+New accounts are created at https://app.knowz.io/register. With an existing account, sign in instead of creating another. Do not paste API keys in the Grok Build chat.
 
 Then: `/knowz-setup` (writes `knowz-vaults.md`) and `/knowzcode:setup` if the repo has no `knowzcode/` yet.
 

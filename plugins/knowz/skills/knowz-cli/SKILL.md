@@ -32,9 +32,13 @@ This repo does not vendor the full CLI inventory. For flags, run `$KNOWZ <comman
 | Ask | `$KNOWZ ask --vault <id> --json -- <q>` |
 | Search | `$KNOWZ search --vault <id> --json -- <q>` |
 | Save | `$KNOWZ knowledge create --title <title> --file <path> --vault <id>` |
-| Amend | `$KNOWZ knowledge amend <id> -- <delta>` |
-| Get | `$KNOWZ knowledge get <id> --json` |
+| Amend | `$KNOWZ knowledge amend <id> --wait --json -- <delta>` |
+| Get | `$KNOWZ knowledge get <id> --content --json` |
 | Browse vaults | `$KNOWZ vault list --json` / `$KNOWZ vault contents <id> --json` |
 | Whoami | `$KNOWZ whoami` |
+
+Amend exits 0 even when the amendment failed; it worked only when the JSON says `"status": "completed"`. If it reports "API route was not found", follow "Amend over the CLI" in [vault-access.md](../vault-access.md).
+
+When `knowz-vaults.md` records `cli:<profile>` for a vault, add `--profile <profile>` to every command for it.
 
 Read `knowz-vaults.md` for routing. Confirm before writes. If a CLI write fails, queue to `knowz-pending.md` the same way as an MCP failure. If the CLI is absent, use the MCP tools via `/knowz-ask` / `/knowz-save` / `/knowz-setup` instead of inventing a third path.

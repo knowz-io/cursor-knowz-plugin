@@ -9,7 +9,7 @@ Inspect Knowz health and project routing. Read [vault-access.md](../vault-access
 
 ## Instructions
 
-1. Resolve backend: `knowz` on PATH and/or Knowz MCP tools.
+1. Resolve backend: `knowz` on PATH and/or Knowz MCP tools (under any server name). Look for every connection, not only the first that works: `knowz profile list` shows CLI profiles. Write through none of them here.
 2. List vaults (`knowz vault list --json` or `mcp__knowz__list_vaults` with `includeStats: true`).
 3. Check project files only (do not hunt pasted keys):
    - `enterprise.json`
@@ -20,7 +20,7 @@ Inspect Knowz health and project routing. Read [vault-access.md](../vault-access
 6. Read `knowz-vaults.md` if present and validate listed vault IDs against the server response.
 7. Count pending items in `knowz-pending.md` if it exists.
 8. Report:
-   - Backend: CLI / MCP / neither
+   - Backend: CLI / MCP / neither, the **Connection** recorded in `knowz-vaults.md`, and any other working connection (it may be a different account)
    - MCP connection status (if applicable) and protocol notes (Streamable HTTP `/mcp`, MCP `2024-11-05` through `2026-07-28`; `2026-07-28` caches `tools/list` for up to 5 minutes with scope `private`; JSON-RPC `-32022` means unsupported protocol version, `-32020`/HTTP `400` means a proxy stripped `Mcp-Method`/`Mcp-Name`, `-32601` on `initialize`/`ping` means a `2026-07-28` client sent a removed method, HTTP `405` on `GET /mcp` is expected; SEP-2640 `io.modelcontextprotocol/skills` server playbooks coexist with local plugin skills)
    - server vault count and names
    - vault routing file health

@@ -54,7 +54,7 @@ That is not a missing URL, a missing `X-Project-Path`, or a need for two MCP ser
 
 - Primary auth is **Authorize** on the `knowz` HTTP MCP at `https://mcp.knowz.io/mcp`.
 - Do **not** paste Knowz API keys into chat or ordinary files.
-- Do **not** run `/knowz register` when you already have a Knowz account — that creates a **new** account.
+- New accounts are created at https://app.knowz.io/register. If you already have an account, sign in during Authorize; do not create another.
 - Do **not** use `claude mcp`, Codex `config.toml`, or `/knowz setup <api-key>` as the primary path on Grok Bot / Cursor Marketplace.
 
 ## Check

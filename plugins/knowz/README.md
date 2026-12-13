@@ -18,7 +18,7 @@ npm i -g @knowzai/cli && knowz login    # optional, preferred
 
 **Grok Bot / Cursor:** Plugins → search **Knowz** → **Add** → **Authorize**.
 
-Do not paste API keys in chat. Do not run `/knowz register` on an existing Knowz account (that creates a new account). Sign in during Authorize. Do not add `knowz-io/knowz-skills` as a Grok marketplace.
+Do not paste API keys in chat. New accounts are created at https://app.knowz.io/register. With an existing account, sign in during Authorize. Do not add `knowz-io/knowz-skills` as a Grok marketplace.
 
 Personal + business tenants: one connector named `knowz`, same URL. Sign out of the first Knowz account in the browser before the second Authorize.
 

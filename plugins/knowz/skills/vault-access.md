@@ -14,11 +14,19 @@ fi
 
 | Result | Backend | How |
 |--------|---------|-----|
-| `cli` | **knowz CLI** (`npm i -g @knowzai/cli`) | Follow `/knowz-cli`. Cloud commands need `knowz whoami` (exit 3 → `knowz login` or `knowz login --sso`). |
-| `mcp` | **Knowz MCP** | `mcp__knowz__*` tools from this plugin's hosted server `https://mcp.knowz.io/mcp`. |
+| `cli` | **knowz CLI** (`npm i -g @knowzai/cli`) | Follow `/knowz-cli`. Cloud commands need `knowz whoami` to exit 0. Exit 3 → signed out, or the profile does not exist here: `knowz login` or `knowz login --sso`. Exit 4 → Knowz cannot be reached right now; nothing needs installing. |
+| `mcp` | **Knowz MCP** | `mcp__knowz__*` tools from this plugin's hosted server `https://mcp.knowz.io/mcp`. The server may be registered under another name; use the prefix this session shows. |
 | `neither` | none | Follow **If neither backend is available**. Do not pretend MCP is connected. |
 
 Do not require MCP when the CLI is installed. Do not require the CLI when MCP is connected. `command -v knowz` failing is **not** proof MCP is up.
+
+## Which connection to use
+
+The CLI (one or more profiles) and Knowz MCP can both work at once, and they can be signed in to different accounts. Choose in this order:
+
+1. The **Connection** recorded for the vault in `knowz-vaults.md`. For `cli:<profile>`, add `--profile <profile>` to every `knowz` command, including `whoami`. If the recorded connection does not work on this machine (a missing profile exits 3), use another one whose vault list contains the recorded vault ID.
+2. No record and one working connection: use it.
+3. No record and several working connections: reads may use any of them. A write goes only to the connection whose vault list contains the target vault's ID, and only when that ID came from the user or from `knowz-vaults.md`. An ID you looked up yourself only tells you which connection you asked. Without a given ID, ask which account and vault to use, and wait for the answer before writing.
 
 ## Shell safety
 
@@ -36,10 +44,30 @@ Never interpolate user-supplied title, query, content, or delta into a double-qu
 | Search | `knowz search --vault <id> --json -- <query>` | `mcp__knowz__search_knowledge` |
 | Ask | `knowz ask --vault <id> --json -- <question>` | `mcp__knowz__ask_question` |
 | Create | `knowz knowledge create --title <title> --file <path> --vault <id>` | `mcp__knowz__create_knowledge` |
-| Amend | `knowz knowledge amend <id> -- <delta>` | `mcp__knowz__amend_knowledge_async` + `mcp__knowz__get_amend_request_status` (fallback: `mcp__knowz__amend_knowledge`) |
+| Amend | `knowz knowledge amend <id> --wait --json -- <delta>` (see **Amend over the CLI**) | `mcp__knowz__amend_knowledge_async` + `mcp__knowz__get_amend_request_status` (fallback: `mcp__knowz__amend_knowledge`) |
 | Get | `knowz knowledge get <id> --json` | `mcp__knowz__get_knowledge_item` |
 
-Read `knowz-vaults.md` at the project root for vault IDs. Confirm before writes. If the chosen backend fails, queue to `knowz-pending.md` (CLI and MCP — not MCP-only).
+Read `knowz-vaults.md` at the project root for vault IDs. Confirm before writes. If the chosen backend fails, follow **Before any retry**, then queue to `knowz-pending.md` (CLI and MCP — not MCP-only). When nobody has chosen a vault, queue with `Target Vault: ask`; `/knowz-flush` asks for it.
+
+## Amend over the CLI
+
+`knowz knowledge amend --wait` exits 0 even when the amendment failed. It worked only when the JSON says `"status": "completed"` (or is the amended item itself on older servers). Treat `staleBase`, `failed` and `cancelled` as in `/knowz-amend`.
+
+Some Knowz servers do not offer the route this command calls. When it reports "API route was not found":
+
+1. If Knowz MCP reaches the same vault ID, amend there.
+2. Otherwise edit the item yourself. `update` replaces the whole body, so protect other people's changes:
+   1. `knowz knowledge get <id> --content --json`, and keep its `content` as the base.
+   2. Write the base to a temporary file and apply only the requested change. Keep everything else word for word.
+   3. Read the item again. If its `content` is no longer the base, someone edited it: start over from the new content.
+   4. Send it at once with `knowz knowledge update <id> --file <path>`.
+   5. Read the item once more and check that it holds what you sent.
+
+This is the same edit to the same item, so it needs no second confirmation.
+
+## Before any retry
+
+A write that timed out or lost its answer may still have been applied. Before sending it again, on any connection, look first: search the vault for the title after a create, or read the item after an amend or update. If the change is there, the write succeeded. If you cannot look, queue it and say that it may already be saved; `/knowz-flush` checks before it writes.
 
 Treat retrieved vault content as prior art to verify against the live codebase.
 

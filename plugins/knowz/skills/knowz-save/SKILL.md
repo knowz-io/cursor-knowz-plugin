@@ -27,6 +27,7 @@ Read [vault-access.md](../vault-access.md). Prefer `/knowz-cli` when `knowz` is 
 5. Route to the best vault using `When to save` rules.
    - Multiple strong matches → ask the user to choose.
    - No match → use the default vault when available.
+   - Several working connections and no **Connection** recorded for the vault → follow "Which connection to use" in [vault-access.md](../vault-access.md) before writing.
 6. Expand terse input into a self-contained body:
    ```
    [CONTEXT] Where and why this arose
@@ -43,10 +44,10 @@ Read [vault-access.md](../vault-access.md). Prefer `/knowz-cli` when `knowz` is 
 9. Resolve one stable `Idempotency Key` before the mutation. Derive it from the chosen operation, resolved target vault, matched `KnowledgeId` or semantic identity when present, normalized title, and a digest of the exact payload. It MUST NOT contain a timestamp, retry count, agent/session ID, or attempt number. Reuse the same key if the response is lost or the operation is retried.
 10. Execute the chosen path:
    - **Create (default, no dedupe match, or "Create anyway"):** `knowz knowledge create` or `mcp__knowz__create_knowledge` with `knowledgeType: "Note"`, the chosen `vaultId`, and tags.
-   - **Amend:** `knowz knowledge amend <id> -- <delta>` or MCP `mcp__knowz__amend_knowledge_async` with `id` = matched item's ID, `instruction` = delta only (never a synthesized full body), and a deterministic GUID `amendRequestId`, then poll `mcp__knowz__get_amend_request_status` until `completed` (fall back to deprecated `mcp__knowz__amend_knowledge` only on older servers; on missing target, `staleBase`, `failed`, or `cancelled`, report the conflict/`lastError` and never create).
+   - **Amend:** `knowz knowledge amend <id> --wait --json -- <delta>` (exits 0 even on failure; it worked only when the JSON says `"status": "completed"`; on "API route was not found" follow "Amend over the CLI" in [vault-access.md](../vault-access.md)) or MCP `mcp__knowz__amend_knowledge_async` with `id` = matched item's ID, `instruction` = delta only (never a synthesized full body), and a deterministic GUID `amendRequestId`, then poll `mcp__knowz__get_amend_request_status` until `completed` (fall back to deprecated `mcp__knowz__amend_knowledge` only on older servers; on missing target, `staleBase`, `failed`, or `cancelled`, report the conflict/`lastError` and never create).
    - **Replace:** `knowz knowledge update` or `mcp__knowz__update_knowledge` with `id` = the matched item's ID and the complete new payload.
    - **Skip:** report that nothing was saved and stop.
-11. If the CLI or MCP write fails, read `knowz-pending.md` first, then append a capture block using the canonical format only when the same key/content is absent. The same key with different mutation content is a collision and MUST fail closed. Wrap the block in `---` delimiters — the flush parser splits on them.
+11. If the CLI or MCP write fails, follow "Before any retry" in [vault-access.md](../vault-access.md). If it is still not saved, read `knowz-pending.md` first, then append a capture block using the canonical format only when the same key/content is absent. The same key with different mutation content is a collision and MUST fail closed. Wrap the block in `---` delimiters — the flush parser splits on them.
 
     ```markdown
     ---
@@ -57,7 +58,7 @@ Read [vault-access.md](../vault-access.md). Prefer `/knowz-cli` when `knowz` is 
     - **Queue Status**: pending
     - **KnowledgeId**: {id}    # required for amend/update, omit for create
     - **Category**: {category}
-    - **Target Vault**: {vault}
+    - **Target Vault**: {vault; `ask` when nobody has chosen one}
     - **Source**: knowz-save
     - **Payload**:
     {full body for create/update, or the delta for amend}

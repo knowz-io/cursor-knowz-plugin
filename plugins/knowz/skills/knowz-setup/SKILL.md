@@ -44,7 +44,7 @@ Grok Bot Plugins and Cursor Marketplace are the same catalog.
 2. Search **Knowz**.
 3. **Install** / **Add**, then **Authorize**.
 
-Do **not** run `/knowz register` when the user already has a Knowz account — that path creates a **new** account. Sign in during Authorize instead.
+New accounts are created at https://app.knowz.io/register; this plugin never asks for a password or an API key in chat. A user who already has a Knowz account signs in during Authorize and does not create another.
 
 Do not paste API keys in chat. Grok Bot secret-request keys do not attach Bearer.
 
@@ -63,6 +63,7 @@ Generate `knowz-vaults.md` at the project root if it does not already exist. Thi
 1. List vaults: `knowz vault list --json` or `mcp__knowz__list_vaults`.
 2. For each vault, write a section:
    - **ID** — the vault id from the server
+   - **Connection** — how this project reaches the vault: `cli`, `cli:<profile>`, or the MCP server's name. Record the one you listed the vault through. See "Which connection to use" in [vault-access.md](../vault-access.md)
    - **Description** — what the vault stores
    - **When to query** — situations that should fan out to this vault
    - **When to save** — situations that should write to this vault
@@ -79,4 +80,4 @@ If `knowz-vaults.md` already exists, offer to refresh it: re-list vaults, append
 2. A search against the default vault succeeds (or empty-but-successful).
 3. Confirm the resolved brand from `enterprise.json#/brand` (default `Knowz`).
 
-Report the brand, vault count, and which backend is active (CLI vs MCP). On Grok Bot, Authorize — not an API key in chat — is the auth path.
+Report the brand, vault count, and which backend is active (CLI vs MCP). If more than one connection works, say so and name the one recorded in `knowz-vaults.md`. On Grok Bot, Authorize — not an API key in chat — is the auth path.

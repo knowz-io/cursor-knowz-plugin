@@ -35,5 +35,9 @@ Knowz MCP is **optional**. Never block setup, personalization, or success report
 6. Host-specific always-on rule (independent checks — a machine can need both):
    - **Grok:** if `{repo}/.grok/rules/knowzcode.md` is missing, copy this plugin's `../../rules/knowzcode.md` there (create `.grok/rules/` as needed). Grok loads `*.md` from `.grok/rules/` automatically.
    - **Cursor:** confirm `.cursor/rules/knowzcode.mdc` exists after a Cursor-platform install. This plugin also ships `rules/knowzcode.mdc` so Cursor / Grok Bot agents get the methodology without a local copy.
-7. If the user also wants team memory, mention the **Knowz** plugin as a **separate** install (do not merge it into this workflow). Grok Build: `grok plugin install knowz-io/cursor-knowz-plugin#plugins/knowz --trust`, then CLI (`knowz login`) or `/mcps` → **knowz** → `i`. Grok Bot / Cursor: search **Knowz** → **Add** → **Authorize**. Do not run `/knowz register` on an existing account. Do not paste API keys in Grok Bot chat. Never suggest a bare `grok plugin install knowz`.
+7. **Team knowledge (optional, never blocks setup).** Check for a working Knowz connection: `knowz whoami` exits 0, or Knowz MCP tools are present under any server name.
+   - Connected and the Knowz plugin is installed: offer `/knowz-setup` to create `knowz-vaults.md`. Do not create it yourself.
+   - CLI exit 3: installed but signed out. `knowz login`.
+   - CLI exit 4: Knowz cannot be reached right now. Nothing needs installing; run setup again later.
+   - Not connected: mention the **Knowz** plugin as a **separate** install (do not merge it into this workflow). Grok Build: `grok plugin install knowz-io/cursor-knowz-plugin#plugins/knowz --trust`, then CLI (`knowz login`) or `/mcps` → **knowz** → `i`. Grok Bot / Cursor: search **Knowz** → **Add** → **Authorize**. New accounts are created at https://app.knowz.io/register. Do not paste API keys in Grok Bot chat. Never suggest a bare `grok plugin install knowz`.
 8. End by suggesting `/knowzcode:work`, `/knowzcode:explore`, and `/knowzcode:fix`. Setup succeeds even when Knowz MCP is absent.
