@@ -36,14 +36,14 @@ Read [vault-access.md](../vault-access.md). Prefer `/knowz-cli` when `knowz` is 
    Proceed only on explicit yes.
 5. Resolve one stable `Idempotency Key` from `amend`, the resolved target vault, `KnowledgeId`, normalized title, and a digest of the exact delta. It MUST NOT contain a timestamp, retry count, agent/session ID, or attempt number. Reuse it for every retry.
 6. **Amend:**
-   - **CLI:** `knowz knowledge amend <id> -- <delta>` (add `--wait` if you want to wait for completion).
+   - **CLI:** `knowz knowledge amend <id> --wait --json -- <delta>`. It exits 0 even on failure: it worked only when the JSON says `"status": "completed"`. Handle `staleBase`, `failed` and `cancelled` as in the MCP bullet. If it reports "API route was not found", follow "Amend over the CLI" in [vault-access.md](../vault-access.md).
    - **MCP:** call `mcp__knowz__amend_knowledge_async` with `id` (resolved `KnowledgeId`), `instruction` (the delta only — do NOT send full prior content), and a deterministic GUID `amendRequestId` so retries deduplicate safely on `(tenant, amendRequestId)`. Then poll `mcp__knowz__get_amend_request_status(amendRequestId, knowledgeId)` until a terminal state (the server does not use `io.modelcontextprotocol/tasks`):
      - `completed` → proceed to Step 9.
      - `staleBase` → the item changed concurrently; re-read via `mcp__knowz__get_knowledge_item(id)`, verify whether the delta still applies, and confirm with the user before submitting a fresh `amendRequestId`.
      - `failed` / `cancelled` → report `lastError`; do NOT silently create a new item.
      *(Only if `amend_knowledge_async` is unavailable on an older self-hosted server, fall back to deprecated `mcp__knowz__amend_knowledge`.)*
 7. **If the server reports the target is missing** (deleted concurrently, bad id): do NOT silently fall through to create a new item. Report the missing-target conflict and offer `/knowz-save` as the next step.
-8. **If the CLI or MCP write fails** (server unreachable, auth expired), read `knowz-pending.md` first and append a canonical block only when the same key/content is absent. The same key with different mutation content is a collision and MUST fail closed. Wrap the block in `---` delimiters — the flush parser splits on them.
+8. **If the CLI or MCP write fails** (server unreachable, auth expired), follow "Before any retry" in [vault-access.md](../vault-access.md). If the change is still not there, read `knowz-pending.md` first and append a canonical block only when the same key/content is absent. The same key with different mutation content is a collision and MUST fail closed. Wrap the block in `---` delimiters — the flush parser splits on them.
 
    ```markdown
    ---

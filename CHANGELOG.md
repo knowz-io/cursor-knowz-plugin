@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+## 0.3.0 / 0.2.2
+
+Brings the write-safety rules of `knowz-io/knowz-skills` knowz 0.14.0 and knowzcode 0.28.0 to Grok Build, Grok Bot and Cursor.
+
+- Knowz **0.3.0**
+  - Writes go to the account you chose. A vault in `knowz-vaults.md` can record its **Connection** (`cli`, `cli:<profile>`, or the MCP server's name). With several working connections and none recorded, the skills ask before writing.
+  - A failed CLI amend is no longer read as a success: `knowz knowledge amend --wait` exits 0 either way, so the skills read the status.
+  - Amending works when the server has no amend route: the skill edits the item itself and first checks that nobody else changed it.
+  - A write that timed out is looked up before it is repeated.
+  - A capture queued without a chosen vault gets `Target Vault: ask`. `/knowz-flush` asks for it, and never replaces newer content without asking.
+  - `/knowz register` is gone. Accounts are created at https://app.knowz.io/register.
+- KnowzCode **0.2.2**
+  - The last approval gate lists the planned vault capture. `no capture` skips it.
+  - Captures use the connection recorded for the vault; autonomous mode queues instead of guessing an account.
+  - `/knowzcode:setup` checks for a working Knowz connection and tells an offline user that nothing needs installing.
+
 ## 0.2.0 / 0.2.1
 
 - Knowz **0.2.0**: MCP `2026-07-28` ("MCP 2.0") compatibility guidance across `skills/vault-access.md`, `knowz-status`, and `knowz-setup` (Streamable HTTP `/mcp`, 5-minute private `tools/list` cache, proxy header forwarding, `-32022`/`-32020`/`-32601`/HTTP `405` diagnostics); coexistence rules for SEP-2640 server-served MCP skills (`io.modelcontextprotocol/skills`: `knowz-vault-research`, `knowz-vault-capture`, `knowz-vault-amend`); upgraded `knowz-amend`, `knowz-save`, `knowz-auto`, `knowz-flush`, and `vault-access.md` to prefer `amend_knowledge_async` (deterministic GUID `amendRequestId`) + `get_amend_request_status` polling (`completed` / `staleBase` / `failed` / `cancelled`), with fallback to deprecated `amend_knowledge` only on older self-hosted servers.

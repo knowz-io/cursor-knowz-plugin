@@ -63,6 +63,7 @@ Every durable candidate — decisions, patterns, gotchas, workarounds — should
 `skip` and `batch` perform no MCP, CLI, or pending-queue write. Persist only the returned `amend`, `update`, or consolidated `flush`, always passing the configured `vaultId` when a Knowz backend exists (CLI or MCP).
 When Knowz is unavailable, keep `batch` in the WorkGroup journal and queue only a required classified persistence action once. Never let insights die in the conversation, and never block the phase on Knowz.
 Use `/knowz-save` as an explicit-save candidate when the Knowz plugin is installed; it still passes through the classifier.
+List the planned vault capture at the last approval gate; approving the gate approves the save and `no capture` skips it. With several Knowz connections and none recorded in `knowz-vaults.md`, name the connection at the gate, or in autonomous mode queue with `Target Vault: ask`.
 Treat vault entries as point-in-time leads to verify against the live codebase.
 
 ## Slash commands

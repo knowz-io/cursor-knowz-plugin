@@ -91,7 +91,7 @@ This repo is **not** the Claude / Codex marketplace. Grok Build, Grok Bot, and C
 /knowz-status         # CLI / MCP + vault health
 ```
 
-Do **not** run `/knowz register` on an existing Knowz account — that creates a **new** account. Sign in during Authorize instead.
+New accounts are created at https://app.knowz.io/register. If you already have an account, sign in during Authorize instead of creating another.
 
 **KnowzCode**
 

@@ -59,6 +59,7 @@ Before any feature work, read:
 ## Knowledge Capture
 Every durable candidate — decisions, patterns, gotchas, workarounds — should be classified by the lead with `node knowzcode/context_efficiency_runtime.mjs vault-delta` when that runtime exists.
 `skip` and `batch` perform no MCP or pending-queue write. Persist only the returned `amend`, `update`, or consolidated `flush`, always passing the configured `vaultId` when Knowz tools exist.
+List the planned vault capture at the last approval gate; approving the gate approves the save and `no capture` skips it. With several Knowz connections and none recorded in `knowz-vaults.md`, name the connection at the gate, or in autonomous mode queue with `Target Vault: ask`.
 When MCP is unavailable, keep `batch` in the WorkGroup journal and queue only a required classified persistence action once. Never let insights die in the conversation, and never block the phase on Knowz.
 Use `/knowz-save` as an explicit-save candidate when the Knowz plugin is installed; it still passes through the classifier.
 Vault entries are retrieved via semantic search — write detailed, self-contained content. See `knowz-vaults.md` (project root) Content Detail Principle.
