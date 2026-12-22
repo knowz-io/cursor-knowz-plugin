@@ -5,6 +5,8 @@ description: "Lightweight Knowz intent routing for Grok Build, Grok Bot, and Cur
 
 # Knowz Auto — Lightweight routing
 
+Use the authorized research rules in [vault-access.md](../vault-access.md). Setup is optional. Never switch accounts or bypass scope. For an authorized research question without a binding use knowz-search once. Never infer research consent from routine coding activity.
+
 Treat this as a lightweight helper skill. The agent may surface it when a message looks like Knowz query, save, or amend intent, but do not assume guaranteed background auto-execution.
 
 ## Instructions

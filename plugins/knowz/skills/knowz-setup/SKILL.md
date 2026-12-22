@@ -5,6 +5,8 @@ description: "Connect Knowz (CLI or hosted MCP) and create vault routing files. 
 
 # /knowz-setup — Connect and map vaults
 
+Use the authorized research rules in [vault-access.md](../vault-access.md). Setup is optional. Never switch accounts or bypass scope.
+
 Connect Knowz (CLI or hosted MCP), then write project vault routing.
 
 Read [vault-access.md](../vault-access.md). Pick the host the user is on.

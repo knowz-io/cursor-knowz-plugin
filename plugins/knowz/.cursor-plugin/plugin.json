@@ -1,7 +1,7 @@
 {
   "name": "knowz",
   "displayName": "Knowz",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Knowz vaults on Grok Build, Grok Bot, and Cursor. CLI-first (`knowz` / /knowz-cli) then hosted MCP after Authorize or `grok plugin install knowz --trust`. Separate from the KnowzCode workflow plugin.",
   "author": {
     "name": "Knowz AI",
