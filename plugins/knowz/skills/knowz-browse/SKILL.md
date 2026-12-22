@@ -5,6 +5,8 @@ description: "Browse Knowz vault contents, topics, and recent items. Use when th
 
 # /knowz-browse — Browse vaults
 
+Use the authorized research rules in [vault-access.md](../vault-access.md). Setup is optional. Never switch accounts or bypass scope. Skip account-wide topics and vault listings when restricted to one vault.
+
 Browse Knowz vault contents and topic structure.
 
 ## Instructions
